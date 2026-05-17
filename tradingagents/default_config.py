@@ -50,10 +50,88 @@ DEFAULT_CONFIG = _apply_env_overrides({
     # the oldest resolved entries are pruned once this limit is exceeded.
     # Pending entries are never pruned. None disables rotation entirely.
     "memory_log_max_entries": None,
-    # LLM settings
-    "llm_provider": "openai",
-    "deep_think_llm": "gpt-5.4",
-    "quick_think_llm": "gpt-5.4-mini",
+
+    # == (stock, default) LLM settings == 
+    "llm_provider": "anthropic",
+    "deep_think_llm": "claude-sonnet-4-6",
+    "quick_think_llm": "claude-haiku-4-5",
+
+    # == (NEW) ==
+    # Per-agent LLM overrides (all optional).
+    # Keys are agent names; each entry accepts: llm_provider, model,
+    # and any provider-specific kwargs (e.g. max_tokens, openai_reasoning_effort).
+    # Agents with no entry fall back to quick_think_llm or deep_think_llm as today.
+    #
+    # Valid agent names:
+    #   market_analyst, sentiment_analyst, news_analyst, fundamentals_analyst,
+    #   bull_researcher, bear_researcher, research_manager, trader,
+    #   aggressive_debator, neutral_debator, conservative_debator, portfolio_manager
+        # llm_provider: 
+            # openai, google, anthropic, xai, deepseek, qwen, qwen-cn, glm, glm-cn, 
+            # minimax, minimax-cn, openrouter, ollama, azure 
+        # antrhopic_effort: low, medium, high
+        # open_ai_reasoning_effort: low, medium, high
+        # google_thinking_level: minimal, high, etc.
+    "agent_config": {
+        "market_analyst": {
+            "llm_provider": 'openai',
+            "model": 'gpt-5.4-nano',
+            "google_thinking_level": 'minimal'
+        },
+        "sentiment_analyst": {
+            "llm_provider": 'openai',
+            "model": 'gpt-5.4-nano',
+            "google_thinking_level": 'minimal'
+        },
+        "news_analyst": {
+            "llm_provider": 'openai',
+            "model": 'gpt-5.4-nano',
+            "google_thinking_level": 'minimal'
+        },
+        "fundamentals_analyst": {
+            "llm_provider": 'anthropic',
+            "model": 'claude-haiku-4-5',
+            "anthropic_effort": 'low'
+        },
+        "bull_researcher": {
+            "llm_provider": 'anthropic',
+            "model": 'claude-haiku-4-5',
+            "anthropic_effort": 'low'
+        },
+        "bear_researcher": {
+            "llm_provider": 'anthropic',
+            "model": 'claude-haiku-4-5',
+            "anthropic_effort": 'low'
+        },
+        "research_manager": {
+            "llm_provider": 'google',
+            "model": 'gemini-3.1-flash-lite',
+            "google_thinking_level": 'minimal'
+        },
+        "trader": {
+            "llm_provider": 'google',
+            "model": 'gemini-3.1-flash-lite',
+            "google_thinking_level": 'minimal'
+        },
+        "aggresive_debator": {
+            "llm_provider": 'google',
+            "model": 'gemini-3.1-flash-lite',
+            "google_thinking_level": 'minimal'
+        },
+        "neutral_debator": {
+            "llm_provider": 'openrouter',
+            "model": 'owl-alpha',
+        },
+        "conservative_debator": {
+            "llm_provider": 'openrouter',
+            "model": 'owl-alpha',
+        },
+        "portfolio_manager": {
+            "llm_provider": 'openrouter',
+            "model": 'owl-alpha',
+        },
+    },
+
     # When None, each provider's client falls back to its own default endpoint
     # (api.openai.com for OpenAI, generativelanguage.googleapis.com for Gemini, ...).
     # The CLI overrides this per provider when the user picks one. Keeping a
